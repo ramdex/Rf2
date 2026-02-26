@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RF2 Content Factory</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <h1>🏈 RF2 Content Factory</h1>
+      <p>Plan fantasy football content from idea → publish.</p>
+    </header>
+
+    <main class="layout">
+      <section class="panel">
+        <h2>Create Item</h2>
+        <form id="item-form">
+          <label>
+            Content title
+            <input id="title" name="title" required maxlength="120" />
+          </label>
+
+          <label>
+            Type
+            <select id="type" name="type">
+              <option>Waiver Wire</option>
+              <option>Start/Sit</option>
+              <option>Rankings</option>
+              <option>DFS</option>
+              <option>Breaking News</option>
+            </select>
+          </label>
+
+          <label>
+            Platform
+            <select id="platform" name="platform">
+              <option>Twitter/X</option>
+              <option>YouTube</option>
+              <option>TikTok</option>
+              <option>Newsletter</option>
+              <option>Podcast</option>
+            </select>
+          </label>
+
+          <label>
+            Priority
+            <select id="priority" name="priority">
+              <option value="High">High</option>
+              <option value="Medium" selected>Medium</option>
+              <option value="Low">Low</option>
+            </select>
+          </label>
+
+          <label>
+            Publish date
+            <input id="publishDate" name="publishDate" type="date" required />
+          </label>
+
+          <label>
+            Notes
+            <textarea id="notes" name="notes" rows="3" placeholder="Angle, stats to include, CTA..."></textarea>
+          </label>
+
+          <button type="submit">Add to Factory Queue</button>
+        </form>
+      </section>
+
+      <section class="panel">
+        <div class="panel-header">
+          <h2>Factory Queue</h2>
+          <div class="actions">
+            <button id="seed-btn" type="button">Load Sample Week</button>
+            <button id="export-btn" type="button">Export JSON</button>
+            <button id="clear-btn" type="button" class="danger">Clear All</button>
+          </div>
+        </div>
+
+        <div id="status-columns" class="columns"></div>
+      </section>
+    </main>
+
+    <template id="card-template">
+      <article class="card">
+        <header>
+          <h3 class="card-title"></h3>
+          <span class="pill priority"></span>
+        </header>
+        <p class="meta"></p>
+        <p class="notes"></p>
+        <footer>
+          <label>
+            Status
+            <select class="status-select">
+              <option value="Idea">Idea</option>
+              <option value="Drafting">Drafting</option>
+              <option value="Scheduled">Scheduled</option>
+              <option value="Published">Published</option>
+            </select>
+          </label>
+          <button class="delete-btn" type="button">Delete</button>
+        </footer>
+      </article>
+    </template>
+
+    <script src="app.js"></script>
+  </body>
+</html>
